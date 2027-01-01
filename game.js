@@ -973,13 +973,54 @@ function draw() {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle decorative background circles
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    for (let i = 0; i < 5; i++) {
+    // World-specific atmospheric background details
+    ctx.save();
+    if (w.id === 1) {
+        // Love Island: Sun & gentle clouds
+        ctx.fillStyle = 'rgba(255, 230, 109, 0.75)';
         ctx.beginPath();
-        ctx.arc(120 + i * 200, 110 + (i % 2) * 40, 45, 0, Math.PI * 2);
+        ctx.arc(820, 90, 42, 0, Math.PI * 2);
         ctx.fill();
+    } else if (w.id === 2) {
+        // Crazy Kitchen: Subtle tile grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 2;
+        for (let x = 0; x < canvas.width; x += 80) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 80) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+    } else if (w.id === 3) {
+        // Mystery Forest: Glowing fireflies
+        ctx.fillStyle = 'rgba(181, 255, 168, 0.65)';
+        for (let i = 0; i < 12; i++) {
+            const fx = (i * 85 + Math.sin(gameState.time + i) * 20) % canvas.width;
+            const fy = 80 + ((i * 53) % 340) + Math.cos(gameState.time * 1.5 + i) * 12;
+            ctx.beginPath(); ctx.arc(fx, fy, 3, 0, Math.PI * 2); ctx.fill();
+        }
+    } else if (w.id === 4) {
+        // Sky Adventure: Rainbow arc
+        const colors = ['rgba(255,0,0,0.12)', 'rgba(255,165,0,0.12)', 'rgba(255,255,0,0.12)', 'rgba(0,128,0,0.12)', 'rgba(0,0,255,0.12)'];
+        colors.forEach((c, idx) => {
+            ctx.strokeStyle = c;
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(480, 520, 380 - idx * 10, Math.PI, 0);
+            ctx.stroke();
+        });
+    } else if (w.id === 5) {
+        // Final Castle: Twinkling stars
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        for (let i = 0; i < 20; i++) {
+            const alpha = 0.3 + 0.5 * Math.abs(Math.sin(gameState.time * 2 + i));
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc((i * 97) % canvas.width, (i * 47) % 300, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+        }
     }
+    ctx.restore();
 
     // Platforms
     activeLevel.platforms.forEach(p => {
@@ -1091,31 +1132,48 @@ function draw() {
 
 function drawCharacter(p) {
     ctx.save();
+    const walkBob = p.onGround && Math.abs(p.vx) > 0.3 ? Math.abs(Math.sin(gameState.time * 10)) * 3 : 0;
+    const py = p.y - walkBob;
+
     // Body
     ctx.fillStyle = p.color;
     ctx.beginPath();
-    ctx.roundRect(p.x, p.y + 10, p.w, p.h - 10, 10);
+    ctx.roundRect(p.x, py + 10, p.w, p.h - 10, 10);
     ctx.fill();
 
     // Head
     ctx.fillStyle = '#ffd6ba';
     ctx.beginPath();
-    ctx.arc(p.x + p.w / 2, p.y + 10, 12, 0, Math.PI * 2);
+    ctx.arc(p.x + p.w / 2, py + 10, 12, 0, Math.PI * 2);
     ctx.fill();
+
+    // Accessory: Boy cap / Girl bow
+    if (p.name === 'Boy') {
+        ctx.fillStyle = '#1d4ed8';
+        ctx.beginPath();
+        ctx.arc(p.x + p.w / 2, py + 4, 11, Math.PI, 0);
+        ctx.fill();
+    } else {
+        ctx.fillStyle = '#ff0a54';
+        ctx.beginPath();
+        ctx.arc(p.x + p.w / 2 - 5, py - 2, 4, 0, Math.PI * 2);
+        ctx.arc(p.x + p.w / 2 + 5, py - 2, 4, 0, Math.PI * 2);
+        ctx.fill();
+    }
 
     // Eyes
     ctx.fillStyle = '#2d1e2f';
     const eyeOffset = p.facing * 3;
     ctx.beginPath();
-    ctx.arc(p.x + p.w / 2 - 4 + eyeOffset, p.y + 9, 2.2, 0, Math.PI * 2);
-    ctx.arc(p.x + p.w / 2 + 4 + eyeOffset, p.y + 9, 2.2, 0, Math.PI * 2);
+    ctx.arc(p.x + p.w / 2 - 4 + eyeOffset, py + 9, 2.2, 0, Math.PI * 2);
+    ctx.arc(p.x + p.w / 2 + 4 + eyeOffset, py + 9, 2.2, 0, Math.PI * 2);
     ctx.fill();
 
     // Label
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 11px Nunito, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(p.name, p.x + p.w / 2, p.y - 6);
+    ctx.fillText(p.name, p.x + p.w / 2, py - 8);
     ctx.restore();
 }
 
