@@ -72,14 +72,14 @@ const LEVELS = [
         id: 1, world: 1, name: 'First Meeting',
         hint: 'Move Boy (A/D/W) & Girl (Arrows) together to the Love Portal!',
         boySpawn: { x: 80, y: 420 }, girlSpawn: { x: 840, y: 420 },
-        goal: { x: 455, y: 210, w: 50, h: 60 },
+        goal: { x: 455, y: 250, w: 50, h: 60 },
         platforms: [
             { x: 0, y: 480, w: 960, h: 60 },
             { x: 160, y: 390, w: 160, h: 20 },
             { x: 640, y: 390, w: 160, h: 20 },
-            { x: 360, y: 270, w: 240, h: 22 }
+            { x: 360, y: 310, w: 240, h: 22 }
         ],
-        hearts: [{ x: 240, y: 350 }, { x: 720, y: 350 }, { x: 480, y: 225 }],
+        hearts: [{ x: 240, y: 350 }, { x: 720, y: 350 }, { x: 480, y: 275 }],
         switches: [], gates: [], keys: [], doors: [], hazards: [], enemies: []
     },
     {
