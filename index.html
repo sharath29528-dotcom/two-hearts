@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TWO HEARTS – The Ultimate Love Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Menu Screen -->
+        <div id="menu-screen" class="screen active">
+            <div class="floating-hearts-bg" id="menu-hearts-bg"></div>
+            <div class="menu-card glass-panel">
+                <div class="logo-badge">❤️ 2-Player Co-op Adventure</div>
+                <h1 class="game-title">TWO HEARTS</h1>
+                <p class="game-subtitle">The Ultimate Love Adventure</p>
+
+                <div class="character-preview">
+                    <div class="char-chip boy-chip">
+                        <span class="char-dot boy-dot"></span>
+                        <span>Boy (WASD)</span>
+                    </div>
+                    <div class="heart-connector">💖</div>
+                    <div class="char-chip girl-chip">
+                        <span class="char-dot girl-dot"></span>
+                        <span>Girl (Arrows)</span>
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <button id="btn-play" class="btn btn-primary btn-lg">▶ Play Adventure</button>
+                    <button id="btn-worlds" class="btn btn-secondary">🌍 Select World & Level</button>
+                    <button id="btn-howto" class="btn btn-outline">❓ How to Play</button>
+                    <button id="btn-settings-menu" class="btn btn-outline">⚙️ Settings</button>
+                </div>
+
+                <div class="stats-bar">
+                    <span>🏆 Total Score: <strong id="menu-total-score">0</strong></span>
+                    <span>🔓 Unlocked: <strong id="menu-unlocked-count">1</strong>/20</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- World & Level Select Screen -->
+        <div id="world-select-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-back-menu" class="btn btn-icon">⬅ Back</button>
+                <h2>Select World & Level</h2>
+                <div class="header-score">🏆 <span id="select-total-score">0</span></div>
+            </div>
+            <div id="worlds-container" class="worlds-grid"></div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Top HUD -->
+            <div class="game-hud">
+                <div class="hud-left">
+                    <div class="hud-badge world-badge" id="hud-world">World 1</div>
+                    <div class="hud-badge level-badge" id="hud-level">Level 1: First Meeting</div>
+                </div>
+                <div class="hud-center">
+                    <div class="hud-stat">❤️ <span id="hud-hearts">0/0</span></div>
+                    <div class="hud-stat">⭐ <span id="hud-score">0</span></div>
+                    <div class="hud-stat" id="hud-lives-wrap">💖 <span id="hud-lives">3</span></div>
+                </div>
+                <div class="hud-right">
+                    <button id="btn-sound-toggle" class="btn btn-hud" title="Toggle Sound">🔊</button>
+                    <button id="btn-restart" class="btn btn-hud" title="Restart Level">🔄</button>
+                    <button id="btn-pause" class="btn btn-hud" title="Pause">⏸️</button>
+                    <button id="btn-settings-game" class="btn btn-hud" title="Settings">⚙️</button>
+                </div>
+            </div>
+
+            <!-- Canvas Wrapper -->
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="960" height="540"></canvas>
+                <div id="level-toast" class="level-toast hidden"></div>
+            </div>
+
+            <!-- Mobile / Touch Controls -->
+            <div id="touch-controls" class="touch-controls hidden">
+                <div class="touch-left">
+                    <button class="touch-btn" data-key="left">◀</button>
+                    <button class="touch-btn" data-key="right">▶</button>
+                </div>
+                <div class="touch-center">
+                    <button id="btn-switch-char" class="touch-btn touch-switch">Switch: <span id="active-char-label">Boy</span></button>
+                </div>
+                <div class="touch-right">
+                    <button class="touch-btn touch-jump" data-key="jump">▲ Jump</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal hidden">
+            <div class="modal-card glass-panel">
+                <h2>Game Paused ⏸️</h2>
+                <p id="pause-level-info">World 1 - Level 1</p>
+                <div class="modal-buttons">
+                    <button id="btn-resume" class="btn btn-primary">▶ Resume</button>
+                    <button id="btn-pause-restart" class="btn btn-secondary">🔄 Restart Level</button>
+                    <button id="btn-pause-worlds" class="btn btn-outline">🌍 World Select</button>
+                    <button id="btn-pause-menu" class="btn btn-outline">🏠 Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Complete (Win) Modal -->
+        <div id="win-modal" class="modal hidden">
+            <div class="modal-card glass-panel win-card">
+                <div class="modal-emoji">🎉💖🎉</div>
+                <h2 id="win-title">Level Complete!</h2>
+                <p id="win-subtitle">Boy & Girl reached the goal together!</p>
+                <div class="win-stats">
+                    <div class="win-stat-item">
+                        <span>Hearts Collected</span>
+                        <strong id="win-hearts">3/3</strong>
+                    </div>
+                    <div class="win-stat-item">
+                        <span>Level Score</span>
+                        <strong id="win-score">500</strong>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="btn-next-level" class="btn btn-primary btn-lg">Next Level ➡</button>
+                    <button id="btn-win-replay" class="btn btn-secondary">🔄 Replay</button>
+                    <button id="btn-win-worlds" class="btn btn-outline">🌍 World Select</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over (Lose) Modal -->
+        <div id="lose-modal" class="modal hidden">
+            <div class="modal-card glass-panel lose-card">
+                <div class="modal-emoji">💔</div>
+                <h2>Oh No!</h2>
+                <p id="lose-reason">One of the hearts fell into danger!</p>
+                <div class="modal-buttons">
+                    <button id="btn-try-again" class="btn btn-primary btn-lg">🔄 Try Again</button>
+                    <button id="btn-lose-worlds" class="btn btn-outline">🌍 World Select</button>
+                    <button id="btn-lose-menu" class="btn btn-outline">🏠 Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-card glass-panel">
+                <h2>⚙️ Settings</h2>
+                <div class="settings-list">
+                    <label class="setting-row">
+                        <span>🎵 Background Music</span>
+                        <input type="checkbox" id="opt-music" checked>
+                    </label>
+                    <label class="setting-row">
+                        <span>🔊 Sound Effects</span>
+                        <input type="checkbox" id="opt-sfx" checked>
+                    </label>
+                    <label class="setting-row">
+                        <span>📱 Show Touch Controls</span>
+                        <input type="checkbox" id="opt-touch">
+                    </label>
+                    <div class="setting-row">
+                        <span>🗑️ Save Data</span>
+                        <button id="btn-reset-save" class="btn btn-danger btn-sm">Reset Progress</button>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="btn-close-settings" class="btn btn-primary">Done</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- How To Play Modal -->
+        <div id="howto-modal" class="modal hidden">
+            <div class="modal-card glass-panel">
+                <h2>❓ How to Play</h2>
+                <div class="howto-content">
+                    <div class="howto-box">
+                        <h3>👦 Boy Controls</h3>
+                        <p><strong>A / D</strong> to Move, <strong>W</strong> to Jump</p>
+                    </div>
+                    <div class="howto-box">
+                        <h3>👧 Girl Controls</h3>
+                        <p><strong>◀ / ▶</strong> to Move, <strong>▲</strong> to Jump</p>
+                    </div>
+                    <div class="howto-box">
+                        <h3>🤝 Teamwork & Goals</h3>
+                        <p>Collect glowing hearts ❤️, step on switches 🔘 to open gates or bridges, grab keys 🔑, and bring <strong>BOTH</strong> characters to the Love Portal 💖!</p>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="btn-close-howto" class="btn btn-primary">Got It!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
