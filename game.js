@@ -86,15 +86,15 @@ const LEVELS = [
         id: 2, world: 1, name: 'Collect the Hearts',
         hint: 'Grab all glowing hearts and jump across the island!',
         boySpawn: { x: 60, y: 420 }, girlSpawn: { x: 110, y: 420 },
-        goal: { x: 860, y: 160, w: 50, h: 60 },
+        goal: { x: 860, y: 190, w: 50, h: 60 },
         platforms: [
             { x: 0, y: 480, w: 260, h: 60 },
             { x: 320, y: 410, w: 150, h: 20 },
             { x: 530, y: 340, w: 150, h: 20 },
-            { x: 740, y: 220, w: 220, h: 24 },
+            { x: 740, y: 250, w: 220, h: 24 },
             { x: 200, y: 270, w: 130, h: 20 }
         ],
-        hearts: [{ x: 265, y: 230 }, { x: 395, y: 370 }, { x: 605, y: 300 }, { x: 800, y: 180 }],
+        hearts: [{ x: 265, y: 230 }, { x: 395, y: 370 }, { x: 605, y: 300 }, { x: 800, y: 210 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [{ x: 260, y: 515, w: 700, h: 25 }],
         enemies: []
@@ -107,11 +107,11 @@ const LEVELS = [
         platforms: [
             { x: 0, y: 480, w: 300, h: 60 },
             { x: 660, y: 480, w: 300, h: 60 },
-            { x: 100, y: 350, w: 140, h: 20 },
-            { x: 280, y: 250, w: 140, h: 20 }
+            { x: 100, y: 380, w: 140, h: 20 },
+            { x: 280, y: 290, w: 140, h: 20 }
         ],
-        hearts: [{ x: 170, y: 310 }, { x: 480, y: 435 }, { x: 740, y: 440 }],
-        switches: [{ x: 330, y: 238, w: 40, h: 12, targetId: 'bridge1' }],
+        hearts: [{ x: 170, y: 340 }, { x: 480, y: 435 }, { x: 740, y: 440 }],
+        switches: [{ x: 330, y: 278, w: 40, h: 12, targetId: 'bridge1' }],
         gates: [{ id: 'bridge1', x: 300, y: 480, w: 360, h: 22, openX: 300, openY: 480, isBridge: true }],
         keys: [], doors: [],
         hazards: [{ x: 300, y: 520, w: 360, h: 20 }],
@@ -121,15 +121,15 @@ const LEVELS = [
         id: 4, world: 1, name: 'Together Forever',
         hint: 'Watch out for the island crab! Use moving platforms to reach the top.',
         boySpawn: { x: 60, y: 420 }, girlSpawn: { x: 860, y: 420 },
-        goal: { x: 455, y: 110, w: 50, h: 60 },
+        goal: { x: 455, y: 135, w: 50, h: 60 },
         platforms: [
             { x: 0, y: 480, w: 960, h: 60 },
-            { x: 140, y: 370, w: 140, h: 20 },
-            { x: 680, y: 370, w: 140, h: 20 },
-            { x: 340, y: 270, w: 120, h: 20, moveX: 160, speed: 1.5 },
-            { x: 380, y: 170, w: 200, h: 22 }
+            { x: 140, y: 380, w: 140, h: 20 },
+            { x: 680, y: 380, w: 140, h: 20 },
+            { x: 340, y: 285, w: 120, h: 20, moveX: 160, speed: 1.5 },
+            { x: 380, y: 195, w: 200, h: 22 }
         ],
-        hearts: [{ x: 210, y: 330 }, { x: 750, y: 330 }, { x: 480, y: 230 }, { x: 480, y: 125 }],
+        hearts: [{ x: 210, y: 340 }, { x: 750, y: 340 }, { x: 480, y: 245 }, { x: 480, y: 155 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [],
         enemies: [{ x: 350, y: 452, w: 34, h: 28, minX: 250, maxX: 680, speed: 2.2 }]
@@ -317,11 +317,11 @@ const LEVELS = [
         platforms: [
             { x: 0, y: 450, w: 260, h: 30 },
             { x: 700, y: 450, w: 260, h: 30 },
-            { x: 120, y: 320, w: 140, h: 22 },
-            { x: 320, y: 230, w: 140, h: 22 }
+            { x: 120, y: 350, w: 140, h: 22 },
+            { x: 320, y: 260, w: 140, h: 22 }
         ],
-        hearts: [{ x: 190, y: 280 }, { x: 480, y: 380 }, { x: 780, y: 410 }],
-        switches: [{ x: 370, y: 218, w: 40, h: 12, targetId: 'skyBridge' }],
+        hearts: [{ x: 190, y: 310 }, { x: 480, y: 380 }, { x: 780, y: 410 }],
+        switches: [{ x: 370, y: 248, w: 40, h: 12, targetId: 'skyBridge' }],
         gates: [{ id: 'skyBridge', x: 260, y: 450, w: 440, h: 22, openX: 260, openY: 450, isBridge: true }],
         keys: [], doors: [],
         hazards: [{ x: 0, y: 520, w: 960, h: 20 }],
@@ -391,13 +391,13 @@ const LEVELS = [
         platforms: [
             { x: 0, y: 480, w: 960, h: 60 },
             { x: 0, y: 260, w: 340, h: 22 },
-            { x: 420, y: 350, w: 160, h: 20 },
-            { x: 620, y: 240, w: 140, h: 20 }
+            { x: 420, y: 380, w: 160, h: 20 },
+            { x: 620, y: 290, w: 140, h: 20 }
         ],
-        hearts: [{ x: 200, y: 220 }, { x: 500, y: 310 }, { x: 690, y: 200 }],
+        hearts: [{ x: 200, y: 220 }, { x: 500, y: 340 }, { x: 690, y: 250 }],
         switches: [{ x: 260, y: 248, w: 40, h: 12, targetId: 'gateC19' }],
         gates: [{ id: 'gateC19', x: 730, y: 350, w: 26, h: 130, openX: 730, openY: 200 }],
-        keys: [{ x: 690, y: 180, targetId: 'doorC19' }],
+        keys: [{ x: 690, y: 230, targetId: 'doorC19' }],
         doors: [{ id: 'doorC19', x: 800, y: 370, w: 28, h: 110 }],
         hazards: [],
         enemies: [{ x: 380, y: 452, w: 34, h: 28, minX: 250, maxX: 690, speed: 2.6 }]
@@ -406,16 +406,16 @@ const LEVELS = [
         id: 20, world: 5, name: 'Forever Together',
         hint: 'The Grand Finale! Reach the Royal Love Portal together!',
         boySpawn: { x: 60, y: 420 }, girlSpawn: { x: 860, y: 420 },
-        goal: { x: 455, y: 90, w: 50, h: 60 },
+        goal: { x: 455, y: 115, w: 50, h: 60 },
         platforms: [
             { x: 0, y: 480, w: 960, h: 60 },
             { x: 120, y: 370, w: 130, h: 20 },
             { x: 710, y: 370, w: 130, h: 20 },
             { x: 290, y: 270, w: 130, h: 20, moveX: 110, speed: 1.8 },
             { x: 540, y: 270, w: 130, h: 20, moveX: -110, speed: 1.8 },
-            { x: 380, y: 150, w: 200, h: 24 }
+            { x: 380, y: 175, w: 200, h: 24 }
         ],
-        hearts: [{ x: 185, y: 330 }, { x: 775, y: 330 }, { x: 480, y: 225 }, { x: 480, y: 105 }],
+        hearts: [{ x: 185, y: 330 }, { x: 775, y: 330 }, { x: 480, y: 225 }, { x: 480, y: 135 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [{ x: 360, y: 468, w: 240, h: 12 }],
         enemies: [
