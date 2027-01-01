@@ -79,7 +79,7 @@ const LEVELS = [
             { x: 640, y: 390, w: 160, h: 20 },
             { x: 360, y: 270, w: 240, h: 22 }
         ],
-        hearts: [{ x: 240, y: 350 }, { x: 720, y: 350 }, { x: 480, y: 170 }],
+        hearts: [{ x: 240, y: 350 }, { x: 720, y: 350 }, { x: 480, y: 225 }],
         switches: [], gates: [], keys: [], doors: [], hazards: [], enemies: []
     },
     {
@@ -110,7 +110,7 @@ const LEVELS = [
             { x: 100, y: 350, w: 140, h: 20 },
             { x: 280, y: 250, w: 140, h: 20 }
         ],
-        hearts: [{ x: 170, y: 310 }, { x: 480, y: 410 }, { x: 740, y: 440 }],
+        hearts: [{ x: 170, y: 310 }, { x: 480, y: 435 }, { x: 740, y: 440 }],
         switches: [{ x: 330, y: 238, w: 40, h: 12, targetId: 'bridge1' }],
         gates: [{ id: 'bridge1', x: 300, y: 480, w: 360, h: 22, openX: 300, openY: 480, isBridge: true }],
         keys: [], doors: [],
@@ -129,7 +129,7 @@ const LEVELS = [
             { x: 340, y: 270, w: 120, h: 20, moveX: 160, speed: 1.5 },
             { x: 380, y: 170, w: 200, h: 22 }
         ],
-        hearts: [{ x: 210, y: 330 }, { x: 750, y: 330 }, { x: 480, y: 230 }, { x: 480, y: 80 }],
+        hearts: [{ x: 210, y: 330 }, { x: 750, y: 330 }, { x: 480, y: 230 }, { x: 480, y: 125 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [],
         enemies: [{ x: 350, y: 452, w: 34, h: 28, minX: 250, maxX: 680, speed: 2.2 }]
@@ -304,7 +304,7 @@ const LEVELS = [
             { x: 540, y: 300, w: 130, h: 22, moveY: 90, speed: 1.6 },
             { x: 760, y: 450, w: 180, h: 26 }
         ],
-        hearts: [{ x: 320, y: 320 }, { x: 450, y: 260 }, { x: 605, y: 240 }, { x: 820, y: 410 }],
+        hearts: [{ x: 320, y: 335 }, { x: 450, y: 280 }, { x: 605, y: 255 }, { x: 820, y: 410 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [{ x: 0, y: 520, w: 960, h: 20 }],
         enemies: []
@@ -339,7 +339,7 @@ const LEVELS = [
             { x: 360, y: 260, w: 240, h: 22 },
             { x: 380, y: 160, w: 200, h: 22 }
         ],
-        hearts: [{ x: 210, y: 320 }, { x: 750, y: 320 }, { x: 480, y: 220 }, { x: 480, y: 70 }],
+        hearts: [{ x: 210, y: 320 }, { x: 750, y: 320 }, { x: 480, y: 220 }, { x: 480, y: 115 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [],
         enemies: [
@@ -415,7 +415,7 @@ const LEVELS = [
             { x: 540, y: 270, w: 130, h: 20, moveX: -110, speed: 1.8 },
             { x: 380, y: 150, w: 200, h: 24 }
         ],
-        hearts: [{ x: 185, y: 330 }, { x: 775, y: 330 }, { x: 480, y: 210 }, { x: 480, y: 60 }],
+        hearts: [{ x: 185, y: 330 }, { x: 775, y: 330 }, { x: 480, y: 225 }, { x: 480, y: 105 }],
         switches: [], gates: [], keys: [], doors: [],
         hazards: [{ x: 360, y: 468, w: 240, h: 12 }],
         enemies: [
